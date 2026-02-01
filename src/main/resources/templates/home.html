@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - Spring Security Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+        }
+
+        .header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header .username {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .strategy-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .strategy-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .strategy-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .strategy-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .strategy-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .strategy-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+        .device-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .device-pc {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .device-mobile {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .device-tablet {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .status-active {
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .action-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #ff1744;
+            transform: translateY(-1px);
+        }
+
+        .global-logout-btn {
+            background: linear-gradient(135deg, #ff5252 0%, #ff1744 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .global-logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 82, 82, 0.6);
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: #1976d2;
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏠 Spring Security 登录策略示例</h1>
+            <div class="user-info">
+                <span>欢迎, <span class="username" id="username">加载中...</span></span>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+
+        <!-- Login Strategy Selection -->
+        <div class="card">
+            <h2>🔐 选择登录策略</h2>
+            <div class="info-box">
+                <p>这是一个展示不同登录策略的示例。每种策略决定了当用户尝试从新设备登录时系统的行为。请选择一个策略并应用。</p>
+            </div>
+
+            <div class="strategy-options">
+                <div class="strategy-option selected" onclick="selectStrategy('ALLOW_MULTI')">
+                    <input type="radio" name="strategy" value="ALLOW_MULTI" checked>
+                    <div class="strategy-label">✅ 多端登录</div>
+                    <div class="strategy-desc">同一账号可以在多个设备同时登录</div>
+                </div>
+
+                <div class="strategy-option" onclick="selectStrategy('SINGLE_DEVICE')">
+                    <input type="radio" name="strategy" value="SINGLE_DEVICE">
+                    <div class="strategy-label">📱 单端登录</div>
+                    <div class="strategy-desc">新设备登录会自动踢出其他设备</div>
+                </div>
+
+                <div class="strategy-option" onclick="selectStrategy('SAME_TYPE_ONLY')">
+                    <input type="radio" name="strategy" value="SAME_TYPE_ONLY">
+                    <div class="strategy-label">🔄 同类互踢</div>
+                    <div class="strategy-desc">同类型设备互踢(如PC踢PC)</div>
+                </div>
+
+                <div class="strategy-option" onclick="selectStrategy('BLOCK_NEW')">
+                    <input type="radio" name="strategy" value="BLOCK_NEW">
+                    <div class="strategy-label">🚫 阻止登录</div>
+                    <div class="strategy-desc">有活跃会话时禁止新设备登录</div>
+                </div>
+            </div>
+
+            <button class="apply-btn" onclick="applyStrategy()">应用策略</button>
+        </div>
+
+        <!-- Active Sessions -->
+        <div class="card">
+            <h2>📱 当前活跃会话 (<span id="sessionCount">0</span>)</h2>
+
+            <div id="sessionsLoading" class="loading">加载会话数据中...</div>
+
+            <table id="sessionsTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>设备类型</th>
+                        <th>IP地址</th>
+                        <th>登录时间</th>
+                        <th>最后访问</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="sessionsBody">
+                    <!-- Sessions will be populated here by JavaScript -->
+                </tbody>
+            </table>
+
+            <button class="global-logout-btn" id="globalLogoutBtn" style="display: none;" onclick="logoutAll()">
+                🚪 全端注销(踢出所有设备)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentUsername = '';
+        let sessions = [];
+
+        // Load sessions on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSessions();
+        });
+
+        // Load sessions from API
+        function loadSessions() {
+            fetch('/api/sessions')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch sessions');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    currentUsername = data.username;
+                    sessions = data.sessions;
+
+                    document.getElementById('username').textContent = currentUsername;
+                    document.getElementById('sessionCount').textContent = data.sessionCount;
+
+                    renderSessions();
+                })
+                .catch(error => {
+                    console.error('Error loading sessions:', error);
+                    document.getElementById('sessionsLoading').textContent = '加载会话失败';
+                });
+        }
+
+        // Render sessions table
+        function renderSessions() {
+            const tbody = document.getElementById('sessionsBody');
+            const loading = document.getElementById('sessionsLoading');
+            const table = document.getElementById('sessionsTable');
+            const globalLogoutBtn = document.getElementById('globalLogoutBtn');
+
+            loading.style.display = 'none';
+
+            if (sessions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">暂无活跃会话</td></tr>';
+                table.style.display = 'table';
+                globalLogoutBtn.style.display = 'none';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            sessions.forEach(session => {
+                const row = document.createElement('tr');
+
+                const deviceClass = session.deviceType === 'PC' ? 'device-pc' :
+                    session.deviceType === 'MOBILE' ? 'device-mobile' : 'device-tablet';
+
+                row.innerHTML = `
+                    <td>
+                        <span class="device-badge ${deviceClass}">${session.deviceType}</span>
+                    </td>
+                    <td>${session.ipAddress}</td>
+                    <td>${formatDateTime(session.loginTime)}</td>
+                    <td>${session.lastAccessTime ? formatDateTime(session.lastAccessTime) : '-'}</td>
+                    <td><span class="status-active">活跃</span></td>
+                    <td>
+                        <button class="action-btn" onclick="logoutSingle('${session.sessionId}')">退出登录</button>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
+
+            table.style.display = 'table';
+            globalLogoutBtn.style.display = sessions.length > 0 ? 'block' : 'none';
+        }
+
+        // Format date time
+        function formatDateTime(dateTimeStr) {
+            if (!dateTimeStr) return '-';
+            const date = new Date(dateTimeStr);
+            return date.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // Logout single session
+        function logoutSingle(sessionId) {
+            if (!confirm('确定要退出此设备的登录吗?')) {
+                return;
+            }
+
+            fetch(`/api/logout/single?sessionId=${sessionId}`, {
+                method: 'POST'
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('退出成功');
+                        loadSessions(); // Reload sessions
+                    } else {
+                        alert('退出失败');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('退出失败');
+                });
+        }
+
+        // Logout all sessions
+        function logoutAll() {
+            if (!confirm('确定要退出所有设备的登录吗? 这将包括当前设备。')) {
+                return;
+            }
+
+            fetch('/api/logout/all', {
+                method: 'POST'
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('已退出所有设备');
+                        window.location.href = '/login';
+                    } else {
+                        alert('退出失败');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('退出失败');
+                });
+        }
+
+        // Current device logout
+        function logout() {
+            // Create a form to submit POST request to /logout
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/logout';
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Select strategy
+        function selectStrategy(strategy) {
+            document.querySelectorAll('.strategy-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            document.querySelector(`input[value="${strategy}"]`).checked = true;
+        }
+
+        // Apply strategy
+        function applyStrategy() {
+            const selectedStrategy = document.querySelector('input[name="strategy"]:checked').value;
+            alert(`策略 "${selectedStrategy}" 已应用 (注意: 此演示中策略选择仅为UI展示,实际策略在后端配置)`);
+        }
+    </script>
+</body>
+
+</html>
